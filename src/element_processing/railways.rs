@@ -432,7 +432,8 @@ fn generate_at_grade_rail(
         if let Some(rail) = powered {
             editor.set_block_with_properties_absolute(rail, x, bed + 1, z, Some(RAIL_CLEARS), None);
             since_powered = 0;
-            if stop {
+            // The rail may have been refused by what stands there; no cart without one.
+            if stop && editor.get_block_absolute(x, bed + 1, z) == Some(POWERED_RAIL) {
                 let (cx, cz) = (x as f64 + 0.5, z as f64 + 0.5);
                 let seed = (x as i64) << 32 ^ z as i64;
                 if editor.add_entity_exact(
