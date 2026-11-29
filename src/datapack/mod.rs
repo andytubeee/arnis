@@ -1448,6 +1448,7 @@ mod tests {
         stories::pack::Story::new(
             places,
             false,
+            stories::region::Region::Europe,
             &mut rand_chacha::ChaCha8Rng::seed_from_u64(1),
         )
         .unwrap()

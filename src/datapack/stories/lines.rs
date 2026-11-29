@@ -2,6 +2,7 @@
 //! each story's stops a walk apart, each new story somewhere else in the city.
 
 use super::places::{Role, StoryPlace};
+use super::region::Region;
 use rand::seq::SliceRandom;
 use rand::Rng;
 use serde::Deserialize;
@@ -26,6 +27,8 @@ pub struct Story {
     pub title: String,
     pub series: Option<String>,
     pub episode: Option<u32>,
+    /// Only plays in this part of the world, before the stories that play anywhere.
+    pub region: Option<Region>,
     pub finale: String,
     pub gift: Option<String>,
     pub steps: Vec<Step>,
@@ -90,6 +93,7 @@ pub fn book() -> &'static [Story] {
             include_str!("../../../assets/stories/b.json"),
             include_str!("../../../assets/stories/c.json"),
             include_str!("../../../assets/stories/d.json"),
+            include_str!("../../../assets/stories/e.json"),
         ]
         .iter()
         .flat_map(|f| parse(f).expect("the shipped stories are checked by tests"))
@@ -112,10 +116,19 @@ fn dist(a: (i32, i32), b: (i32, i32)) -> f64 {
     (((a.0 - b.0) as f64).powi(2) + ((a.1 - b.1) as f64).powi(2)).sqrt()
 }
 
-/// Every story the map can carry, in a random order with each series' episodes in turn.
-pub fn run<'a>(book: &'a [Story], places: &[StoryPlace], rng: &mut impl Rng) -> Vec<Placed<'a>> {
-    let mut order: Vec<usize> = (0..book.len()).collect();
+/// Every story the map can carry, its region's first, in a random order with each series'
+/// episodes in turn.
+pub fn run<'a>(
+    book: &'a [Story],
+    places: &[StoryPlace],
+    region: Region,
+    rng: &mut impl Rng,
+) -> Vec<Placed<'a>> {
+    let mut order: Vec<usize> = (0..book.len())
+        .filter(|&s| book[s].region.is_none_or(|r| r == region))
+        .collect();
     order.shuffle(rng);
+    order.sort_by_key(|&s| book[s].region.is_none());
     // A series keeps the slots its episodes drew, filled in episode order.
     let mut series: Vec<&str> = book.iter().filter_map(|s| s.series.as_deref()).collect();
     series.sort();
@@ -410,13 +423,116 @@ pub(crate) mod tests {
                 ));
             }
         }
-        let run = run(book(), &places, &mut ChaCha8Rng::seed_from_u64(9));
+        let run = run(
+            book(),
+            &places,
+            Region::Europe,
+            &mut ChaCha8Rng::seed_from_u64(9),
+        );
         let missing: Vec<&str> = book()
             .iter()
+            .filter(|b| b.region.is_none_or(|r| r == Region::Europe))
             .filter(|b| !run.iter().any(|p| p.story.key == b.key))
             .map(|b| b.key.as_str())
             .collect();
         assert!(run.len() >= 95, "{} don't fit: {missing:?}", missing.len());
+    }
+
+    #[test]
+    fn a_region_plays_its_own_stories_first_and_never_another_regions() {
+        let mut book = parse(SAMPLE).unwrap();
+        book.extend(
+            parse(
+                r#"{"stories": [
+              {"key": "t_jp", "title": "Japan", "region": "japan", "finale": "lost_dog",
+               "steps": [
+                 {"kind": "talk", "roles": ["shrine", "any"], "npc": "Ai", "line": "Go to {next}."},
+                 {"kind": "talk", "roles": ["restaurant", "any"], "npc": "Bo", "line": "Now {next}."},
+                 {"kind": "talk", "roles": ["any"], "npc": "Cy", "line": "Done."}
+               ]},
+              {"key": "t_eu", "title": "Europe", "region": "europe", "finale": "lost_dog",
+               "steps": [
+                 {"kind": "talk", "roles": ["any"], "npc": "Ed", "line": "Go to {next}."},
+                 {"kind": "talk", "roles": ["any"], "npc": "Fa", "line": "Now {next}."},
+                 {"kind": "talk", "roles": ["any"], "npc": "Gi", "line": "Done."}
+               ]}
+            ]}"#,
+            )
+            .unwrap(),
+        );
+        let mut places = city();
+        places[0].roles = vec![Role::Shrine, Role::Faith, Role::Any];
+        places[1].roles = vec![Role::Restaurant, Role::FoodShop, Role::Any];
+        for seed in 0..10 {
+            let run = run(
+                &book,
+                &places,
+                Region::Japan,
+                &mut ChaCha8Rng::seed_from_u64(seed),
+            );
+            let keys: Vec<&str> = run.iter().map(|p| p.story.key.as_str()).collect();
+            assert_eq!(keys[0], "t_jp", "seed {seed}: {keys:?}");
+            assert!(!keys.contains(&"t_eu"), "seed {seed}: {keys:?}");
+            assert_eq!(keys.len(), 4, "seed {seed}: {keys:?}");
+            // Its steps stand at the shrine and the restaurant.
+            assert_eq!(run[0].stops[..2], [0, 1], "seed {seed}");
+        }
+    }
+
+    #[test]
+    fn every_regions_shipped_stories_fit_a_city_and_keep_to_their_kinds_of_place() {
+        use Region::*;
+        use Role::*;
+        let roles = [
+            Park, FoodShop, School, Viewpoint, Faith, Bridge, Water, Station, Civic, Culture,
+            Landmark, Restaurant, Shop, Market, Parking, Bath, Temple, Shrine, Mosque, Church,
+        ];
+        let mut places = Vec::new();
+        for x in 0..30 {
+            for z in 0..30 {
+                places.push(place(
+                    &format!("P{x}-{z}"),
+                    x * 40,
+                    z * 40,
+                    // Every role once in each 5 by 4 block, so each is near everywhere.
+                    roles[(x % 5 + 5 * (z % 4)) as usize],
+                ));
+            }
+        }
+        for region in [
+            NorthAmerica,
+            LatinAmerica,
+            Europe,
+            MiddleEast,
+            Africa,
+            SouthAsia,
+            SoutheastAsia,
+            EastAsia,
+            Japan,
+            Oceania,
+        ] {
+            let own: Vec<&Story> = book().iter().filter(|s| s.region == Some(region)).collect();
+            assert!(own.len() >= 3, "{region:?} has {} stories", own.len());
+            let run = run(book(), &places, region, &mut ChaCha8Rng::seed_from_u64(5));
+            let first: Vec<&str> = run[..own.len()]
+                .iter()
+                .filter(|p| p.story.region == Some(region))
+                .map(|p| p.story.key.as_str())
+                .collect();
+            assert_eq!(first.len(), own.len(), "{region:?}: placed first {first:?}");
+            for p in &run[..own.len()] {
+                // Every step stands at its first-choice kind of place, the city has them all.
+                for (step, &at) in p.story.steps.iter().zip(&p.stops) {
+                    assert!(
+                        places[at].roles.contains(&step.roles[0]),
+                        "{}: wanted {:?}, got {:?}",
+                        p.story.key,
+                        step.roles[0],
+                        places[at].roles
+                    );
+                }
+            }
+        }
     }
 
     #[test]
@@ -434,7 +550,12 @@ pub(crate) mod tests {
         let book = parse(SAMPLE).unwrap();
         let places = city();
         let at = |i: usize| places[i].place.anchor;
-        let run = run(&book, &places, &mut ChaCha8Rng::seed_from_u64(4));
+        let run = run(
+            &book,
+            &places,
+            Region::Europe,
+            &mut ChaCha8Rng::seed_from_u64(4),
+        );
         assert_eq!(run.len(), 3);
         for p in &run {
             assert_eq!(p.stops.len(), p.story.steps.len());
@@ -463,7 +584,12 @@ pub(crate) mod tests {
     fn a_series_plays_in_episode_order() {
         let book = parse(SAMPLE).unwrap();
         for seed in 0..20 {
-            let run = run(&book, &city(), &mut ChaCha8Rng::seed_from_u64(seed));
+            let run = run(
+                &book,
+                &city(),
+                Region::Europe,
+                &mut ChaCha8Rng::seed_from_u64(seed),
+            );
             let eps: Vec<&str> = run
                 .iter()
                 .map(|p| p.story.key.as_str())
@@ -478,7 +604,12 @@ pub(crate) mod tests {
         let mut book = parse(SAMPLE).unwrap();
         // Episode 1 now needs a school, which the city has none of.
         book[2].steps[1].roles = vec![Role::School];
-        let run = run(&book, &city(), &mut ChaCha8Rng::seed_from_u64(2));
+        let run = run(
+            &book,
+            &city(),
+            Region::Europe,
+            &mut ChaCha8Rng::seed_from_u64(2),
+        );
         assert!(
             run.iter().all(|p| p.story.series.is_none()),
             "an episode played without the one before"
@@ -492,6 +623,12 @@ pub(crate) mod tests {
         let places: Vec<_> = (0..3)
             .map(|i| place(&format!("P{i}"), i * 1000, 0, Role::Any))
             .collect();
-        assert!(run(&book, &places, &mut ChaCha8Rng::seed_from_u64(1)).is_empty());
+        assert!(run(
+            &book,
+            &places,
+            Region::Europe,
+            &mut ChaCha8Rng::seed_from_u64(1)
+        )
+        .is_empty());
     }
 }

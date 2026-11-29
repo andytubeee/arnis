@@ -24,8 +24,33 @@ pub enum Role {
     Civic,
     Culture,
     Landmark,
+    Restaurant,
+    /// A shop that sells anything but food.
+    Shop,
+    Market,
+    Parking,
+    /// A public bath: a sento, an onsen, a hammam.
+    Bath,
+    /// Buddhist, Hindu, Sikh, Jain or Taoist.
+    Temple,
+    /// Shinto.
+    Shrine,
+    Mosque,
+    Church,
     /// Any named place, for stories that only need somewhere to go.
     Any,
+}
+
+impl Role {
+    /// The broader role a place also plays, so stories written before its own role existed
+    /// still find it.
+    fn broader(self) -> Option<Role> {
+        match self {
+            Role::Restaurant | Role::Market => Some(Role::FoodShop),
+            Role::Temple | Role::Shrine | Role::Mosque | Role::Church => Some(Role::Faith),
+            _ => None,
+        }
+    }
 }
 
 pub struct StoryPlace {
@@ -99,13 +124,28 @@ pub fn nook(
 fn role(element: &ProcessedElement) -> Option<(Role, Category)> {
     let tags = element.tags();
     let get = |k: &str| tags.get(k).map(String::as_str);
+    if get("amenity") == Some("place_of_worship") {
+        let r = match get("religion") {
+            Some("shinto") => Role::Shrine,
+            Some("buddhist" | "hindu" | "sikh" | "jain" | "taoist") => Role::Temple,
+            Some("muslim") => Role::Mosque,
+            Some("christian") => Role::Church,
+            _ => Role::Faith,
+        };
+        return Some((r, Category::Faith));
+    }
     let everyday = match (get("amenity"), get("shop"), get("leisure"), get("landuse")) {
         (Some("school" | "kindergarten" | "college"), ..) => Some(Role::School),
-        (Some("cafe" | "marketplace" | "pub"), ..) => Some(Role::FoodShop),
+        (Some("restaurant" | "fast_food" | "food_court"), ..) => Some(Role::Restaurant),
+        (Some("marketplace"), ..) => Some(Role::Market),
+        (Some("cafe" | "pub"), ..) => Some(Role::FoodShop),
+        (Some("parking"), ..) => Some(Role::Parking),
+        (Some("public_bath"), ..) => Some(Role::Bath),
         (Some("post_office" | "fire_station"), ..) => Some(Role::Civic),
         (_, Some("bakery" | "supermarket" | "convenience" | "greengrocer" | "deli"), ..) => {
             Some(Role::FoodShop)
         }
+        (_, Some(s), ..) if !matches!(s, "vacant" | "no") => Some(Role::Shop),
         (_, _, Some("playground"), _) => Some(Role::Park),
         (_, _, _, Some("farmland" | "farmyard")) => Some(Role::FoodShop),
         _ => None,
@@ -179,13 +219,32 @@ pub fn collect(elements: &[ProcessedElement], world: &XZBBox) -> Vec<StoryPlace>
                     notable,
                     score: if notable { 100 } else { 0 } + area as i32,
                 },
-                roles: vec![role, Role::Any],
+                roles: [Some(role), role.broader(), Some(Role::Any)]
+                    .into_iter()
+                    .flatten()
+                    .collect(),
             })
         })
         .collect();
     found.sort_by_key(|p| std::cmp::Reverse(p.place.score));
+    // Each kind of place takes its turn, best first, so a city's many big parks or shops
+    // leave room for its one shrine.
+    let mut turns: std::collections::HashMap<Role, usize> = Default::default();
+    let mut found: Vec<(usize, StoryPlace)> = found
+        .into_iter()
+        .map(|p| {
+            // A notable place goes before every turn, so no lesser neighbour crowds it out.
+            if p.place.notable {
+                return (0, p);
+            }
+            let turn = turns.entry(p.roles[0]).or_default();
+            *turn += 1;
+            (*turn, p)
+        })
+        .collect();
+    found.sort_by_key(|&(turn, _)| turn);
     let mut kept: Vec<StoryPlace> = Vec::new();
-    for p in found {
+    for (_, p) in found {
         let (x, z) = p.place.anchor;
         let close = |k: &StoryPlace| {
             (k.place.anchor.0 - x).abs() < MIN_APART && (k.place.anchor.1 - z).abs() < MIN_APART
@@ -267,6 +326,72 @@ mod tests {
         assert_eq!(roles("Jarvis Collegiate"), vec![Role::School, Role::Any]);
         assert_eq!(roles("Nova Bakery"), vec![Role::FoodShop, Role::Any]);
         assert_eq!(roles("Grange Park"), vec![Role::Park, Role::Any]);
+    }
+
+    #[test]
+    fn everyday_osm_places_get_their_own_roles_and_fall_back_to_broader_ones() {
+        use Role::*;
+        type Tags<'a> = &'a [(&'a str, &'a str)];
+        let tagged: [(Tags, &[Role]); 10] = [
+            (&[("amenity", "restaurant")], &[Restaurant, FoodShop, Any]),
+            (&[("amenity", "fast_food")], &[Restaurant, FoodShop, Any]),
+            (&[("amenity", "marketplace")], &[Market, FoodShop, Any]),
+            (&[("amenity", "parking")], &[Parking, Any]),
+            (&[("amenity", "public_bath")], &[Bath, Any]),
+            (&[("shop", "electronics")], &[Shop, Any]),
+            (
+                &[("amenity", "place_of_worship"), ("religion", "shinto")],
+                &[Shrine, Faith, Any],
+            ),
+            (
+                &[("amenity", "place_of_worship"), ("religion", "buddhist")],
+                &[Temple, Faith, Any],
+            ),
+            (
+                &[("amenity", "place_of_worship"), ("religion", "muslim")],
+                &[Mosque, Faith, Any],
+            ),
+            (
+                &[("amenity", "place_of_worship"), ("religion", "christian")],
+                &[Church, Faith, Any],
+            ),
+        ];
+        for (i, (tags, want)) in tagged.iter().enumerate() {
+            let name = format!("Place {i}");
+            let mut t = tags.to_vec();
+            t.push(("name", &name));
+            let places = collect(&[square(1, 10, 10, 10, &t)], &world());
+            assert_eq!(places[0].roles, *want, "{tags:?}");
+        }
+    }
+
+    #[test]
+    fn a_city_full_of_big_parks_still_keeps_its_one_shrine() {
+        let mut elements: Vec<_> = (0..300)
+            .map(|i| {
+                let name = format!("Park {i}");
+                square(
+                    i,
+                    (i % 20) as i32 * 50,
+                    (i / 20) as i32 * 50,
+                    40,
+                    &[("leisure", "park"), ("name", &name)],
+                )
+            })
+            .collect();
+        elements.push(square(
+            999,
+            995,
+            995,
+            2,
+            &[
+                ("amenity", "place_of_worship"),
+                ("religion", "shinto"),
+                ("name", "Hie Shrine"),
+            ],
+        ));
+        let places = collect(&elements, &world());
+        assert!(places.iter().any(|p| p.place.name == "Hie Shrine"));
     }
 
     #[test]

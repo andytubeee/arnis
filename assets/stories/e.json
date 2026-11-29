@@ -1,0 +1,1816 @@
+{
+ "stories": [
+  {
+   "key": "e_jp_omamori",
+   "title": "The Omamori Mix-up",
+   "region": "japan",
+   "finale": "gift",
+   "gift": "minecraft:cherry_sapling",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "shrine",
+      "temple",
+      "faith",
+      "any"
+     ],
+     "npc": "Miko Sayaka",
+     "line": "After the matsuri two charms went home with the wrong people. The blue one stitched with a little car is Mr. Kondo's, a cab driver. He's at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "parking",
+      "station",
+      "any"
+     ],
+     "npc": "Driver Kondo",
+     "line": "So that's why I aced the radio quiz! This exam charm isn't mine. The student who has my charm studies at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "school",
+      "culture",
+      "any"
+     ],
+     "npc": "Student Rin",
+     "line": "I've got two charms in my bag and I'm too nervous to think. Which one goes back to Mr. Kondo?",
+     "options": [
+      "The red one with a brush",
+      "The blue one with a car",
+      "The gold one with a fox"
+     ],
+     "answer": 1,
+     "wrong": "Hmm, Sayaka-san described it differently, didn't she?",
+     "right": "The car one! And here's my exam charm back, thank you. Sayaka-san said to meet her at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "shrine",
+      "temple",
+      "faith",
+      "any"
+     ],
+     "npc": "Miko Sayaka",
+     "line": "Both charms home. Pull an omikuji on your way out... great blessing! I could have told you that."
+    }
+   ]
+  },
+  {
+   "key": "e_jp_stamp_rally",
+   "title": "Three Empty Boxes",
+   "region": "japan",
+   "finale": "gift",
+   "gift": "minecraft:name_tag",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Stationmaster Ota",
+     "line": "The summer stamp rally starts tomorrow and I've never tested the route. Walk it for me? The first stamp sits at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "shop",
+      "market",
+      "food_shop",
+      "any"
+     ],
+     "thing": "Rally Stamp Pad",
+     "item": "minecraft:black_dye",
+     "line": "The stamp pad, left by the ramune fridge. Box two's stamp waits where you bow twice, clap twice and bow once more."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "shrine",
+      "temple",
+      "faith",
+      "any"
+     ],
+     "hint": "Bow twice, clap twice",
+     "line": "Two stone foxes guard the stamp, naturally. Box three is the hardest one, at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Ramen chef Mio",
+     "line": "Third stamp? You have to slurp loud enough to earn it. ...Good enough! Take the card back to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Stationmaster Ota",
+     "line": "Every box filled, and before the kids even got their cards. The first prize keychain is yours."
+    }
+   ]
+  },
+  {
+   "key": "e_jp_sento",
+   "title": "Fuji Over the Big Tub",
+   "region": "japan",
+   "finale": "gift",
+   "gift": "minecraft:painting",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "bath",
+      "any"
+     ],
+     "npc": "Owner Hayashi",
+     "line": "The Mount Fuji mural over our big tub is peeling. Old Ueno painted it, and he'll want coffee milk, he's had one after every bath for forty years. Ask at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "market",
+      "shop",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Grocer Yuko",
+     "line": "Ueno-san only opens his door for one drink. Hayashi told you which, I hope?",
+     "options": [
+      "Cold barley tea",
+      "Coffee milk",
+      "Hot sake"
+     ],
+     "answer": 1,
+     "wrong": "No, no. He'd close the door on that.",
+     "right": "Coffee milk, drunk the proper way with one hand on the hip. Here's a bottle. He sketches at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "viewpoint",
+      "any"
+     ],
+     "npc": "Painter Ueno",
+     "line": "Fuji is done and a bit pinker than before. Tell Hayashi to fill the tub, he's at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "bath",
+      "any"
+     ],
+     "npc": "Owner Hayashi",
+     "line": "Fuji is back over the big tub and the regulars say it's the best one yet. Your first bath is on the house."
+    }
+   ],
+   "hunt": {
+    "line": "Coffee milk! Fine, I'll paint. But I paint Fuji with the town's own colours: {items}.",
+    "items": [
+     [
+      "Sky Blue",
+      "minecraft:lapis_lazuli"
+     ],
+     [
+      "Blossom Pink",
+      "minecraft:pink_dye"
+     ],
+     [
+      "Snowcap White",
+      "minecraft:white_dye"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "e_na_tailgate",
+   "title": "The Missing Ingredient",
+   "region": "north_america",
+   "finale": "picnic_bakeoff",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "parking",
+      "any"
+     ],
+     "npc": "Coach Darlene",
+     "line": "Tailgate in an hour and Uncle Ray's rub recipe blew off the truck. He'd been doodling on it all morning at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Waitress Bev",
+     "line": "Ray? Booth four, and he always asks for a bag of used coffee grounds, never drinks the stuff. His card blew out the door toward {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "thing": "Recipe Card",
+     "item": "minecraft:paper",
+     "line": "Grease-stained, and the last ingredient is smudged. Ray's sister runs a shop at {next}, she'll know."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "shop",
+      "market",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Aunt Lorraine",
+     "line": "Ray tells everyone his secret is love. It isn't. What do you think it really is?",
+     "options": [
+      "Brown sugar",
+      "Coffee grounds",
+      "Maple syrup"
+     ],
+     "answer": 1,
+     "wrong": "Ha, no, everybody guesses that one.",
+     "right": "Coffee grounds! He's been fooling us since '98. Get it to Darlene at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "parking",
+      "any"
+     ],
+     "npc": "Coach Darlene",
+     "line": "Rub's on, the grill is going and Ray is pretending he knew all along. Grab a plate."
+    }
+   ]
+  },
+  {
+   "key": "e_na_free_library",
+   "title": "Notes in the Margins",
+   "region": "north_america",
+   "finale": "gift",
+   "gift": "minecraft:book",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "culture",
+      "school",
+      "any"
+     ],
+     "npc": "Librarian Ms. Okafor",
+     "line": "Someone keeps writing notes in one paperback that travels between the little free library boxes. The last note says: meet me where the ducks get fed."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "water",
+      "park",
+      "any"
+     ],
+     "hint": "Where the ducks get fed",
+     "line": "Taped under the bench, another page: 'Coffee's on me, ask the barista at {next}.'"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Barista Jules",
+     "line": "The book person! Pays in exact change and reads with her tea. She left something for whoever came asking, near {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "church",
+      "civic",
+      "any"
+     ],
+     "thing": "Margin Note",
+     "item": "minecraft:paper",
+     "line": "'If you got this far, you're the reader I hoped for. Come to {next} on Saturday.'"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Retired teacher Dolores",
+     "line": "Forty years teaching English and I missed arguing about books. So, a book club? First meeting is right here."
+    }
+   ]
+  },
+  {
+   "key": "e_na_block_party",
+   "title": "A Hundred Folding Tables",
+   "region": "north_america",
+   "finale": "surprise_party",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Marisol from 4B",
+     "line": "First block party in ten years and nobody owns a table. The church at {next} has a hundred folding ones."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "faith",
+      "any"
+     ],
+     "npc": "Pastor Glenn",
+     "line": "All hundred tables are yours. The storage key is with the youth group, last seen at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "school",
+      "any"
+     ],
+     "thing": "Storage Room Key",
+     "item": "minecraft:tripwire_hook",
+     "line": "Hanging on the backstop. Now the city wants a form signed at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "civic",
+      "any"
+     ],
+     "npc": "Clerk Ms. Petrov",
+     "line": "Form 12-B, street closure with furniture. How many folding tables?",
+     "options": [
+      "Ten",
+      "Fifty",
+      "A hundred"
+     ],
+     "answer": 2,
+     "wrong": "That doesn't match what the church told me.",
+     "right": "A hundred, approved. And I'm coming. Tell Marisol at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Marisol from 4B",
+     "line": "Tables up, street closed, and the guy from 2A brought a chocolate fountain. Best block in the city."
+    }
+   ]
+  },
+  {
+   "key": "e_la_mole",
+   "title": "Twenty-Six Ingredients",
+   "region": "latin_america",
+   "finale": "picnic_bakeoff",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "faith",
+      "any"
+     ],
+     "npc": "Valentina",
+     "line": "Abuela Rosa is making mole for my quinceanera, and her list is hidden where only family looks: where Abuela buys bread every morning."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "food_shop",
+      "shop",
+      "any"
+     ],
+     "hint": "Where Abuela buys bread",
+     "line": "The baker grins and slides you the list, folded inside a concha. 'Take it to Rosa at {next}.'"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Abuela Rosa",
+     "line": "Twenty-six ingredients, all here. Now help me carry the pot to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "civic",
+      "any"
+     ],
+     "npc": "Valentina",
+     "line": "The mole made it, and so did Abuela's dance moves. Everyone wants the recipe and she isn't saying a word."
+    }
+   ],
+   "hunt": {
+    "line": "My list! I'm still missing three, mijo: {items}. Go, go!",
+    "items": [
+     [
+      "Dried Chiles",
+      "minecraft:red_dye"
+     ],
+     [
+      "Cacao Tablet",
+      "minecraft:brown_dye"
+     ],
+     [
+      "Sesame Seeds",
+      "minecraft:sugar"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "e_la_telenovela",
+   "title": "The Last Episode",
+   "region": "latin_america",
+   "finale": "gift",
+   "gift": "minecraft:bread",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Don Aurelio",
+     "line": "The final episode of Corazon de Arena is tonight and my bakery TV just died. Half the barrio comes at eight! My cousin fixes antennas at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "shop",
+      "market",
+      "any"
+     ],
+     "npc": "Cousin Tito",
+     "line": "The antenna is fine, a cable got chewed. My nephew borrowed my spare and ran off to {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "school",
+      "any"
+     ],
+     "thing": "Coaxial Cable",
+     "item": "minecraft:string",
+     "line": "Being used as a skipping rope. Ask the lady at {next}, she's watched every episode."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "church",
+      "faith",
+      "civic",
+      "any"
+     ],
+     "npc": "Senora Lupe",
+     "line": "Settle a bet for me first. What's the name of tonight's telenovela?",
+     "options": [
+      "Amor de Lluvia",
+      "Corazon de Arena",
+      "Ojos de Fuego"
+     ],
+     "answer": 1,
+     "wrong": "Ay, no, that one was last year.",
+     "right": "Corazon de Arena! I'm bringing tamales. Hurry to {next}!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Don Aurelio",
+     "line": "Picture's back with four minutes to spare, and she married the gardener! The whole barrio is crying into its pan dulce."
+    }
+   ]
+  },
+  {
+   "key": "e_la_ofrenda",
+   "title": "A Photo for Tio Beto",
+   "region": "latin_america",
+   "finale": "friendly_ghost",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "faith",
+      "any"
+     ],
+     "npc": "Marisela",
+     "line": "We're building Tio Beto's ofrenda and his only photo is lost. He'd want marigolds too. The flower seller is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Flower seller Ines",
+     "line": "Cempasuchil, the brightest I have, so he finds his way home. Beto played dominoes every evening at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "restaurant",
+      "any"
+     ],
+     "thing": "Old Photograph",
+     "item": "minecraft:paper",
+     "line": "Tucked behind the domino scoreboard: Beto, grinning, holding a double six. Take it to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "faith",
+      "civic",
+      "any"
+     ],
+     "npc": "Marisela",
+     "line": "There he is in the middle, with marigolds all the way to the door. He always did like to win."
+    }
+   ]
+  },
+  {
+   "key": "e_eu_allotment",
+   "title": "The Stretchy Tape",
+   "region": "europe",
+   "finale": "gift",
+   "gift": "minecraft:pumpkin_pie",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Mrs. Pemberton",
+     "line": "Someone swapped the tape at the allotment show. My marrow was 61 cm, Mr. Kowalski's 58, and now his 'wins'. The judge is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Judge Alfie",
+     "line": "I always use the society's brass tape. If that wasn't it, the real one is still at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "civic",
+      "culture",
+      "church",
+      "any"
+     ],
+     "thing": "Brass Measuring Tape",
+     "item": "minecraft:string",
+     "line": "The real tape! The one at the show was a cheap copy that stretches. Show Mr. Kowalski at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Mr. Kowalski",
+     "line": "So, with the proper tape. Whose marrow is longer? Be honest.",
+     "options": [
+      "Mine, by a mile",
+      "Hers, by three centimetres",
+      "They're the same"
+     ],
+     "answer": 1,
+     "wrong": "Check her numbers again, I trust them.",
+     "right": "Three centimetres. Fair is fair. Let's both go tell her at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Mrs. Pemberton",
+     "line": "A handshake and a shared trophy. Next year we're growing one marrow together, the biggest the county has seen."
+    }
+   ]
+  },
+  {
+   "key": "e_eu_sourdough",
+   "title": "Gerda Is 112",
+   "region": "europe",
+   "finale": "gift",
+   "gift": "minecraft:bread",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "any"
+     ],
+     "npc": "Baker Henrike",
+     "line": "Gerda, my great-grandmother's sourdough starter, is 112 years old and I left her jar on the tram! The driver takes her break at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "parking",
+      "any"
+     ],
+     "npc": "Tram driver Luca",
+     "line": "A jar that smells like beer? I handed it in at lost property, near {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "civic",
+      "church",
+      "any"
+     ],
+     "thing": "Jar of Gerda",
+     "item": "minecraft:slime_ball",
+     "line": "Gerda, alive and bubbling. Henrike's rival baker at {next} wants one pinch before you take her home."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "market",
+      "any"
+     ],
+     "npc": "Baker Ottilie",
+     "line": "One pinch, for luck. Tell me first, how old is Gerda?",
+     "options": [
+      "Eighty",
+      "A hundred and twelve",
+      "Two hundred"
+     ],
+     "answer": 1,
+     "wrong": "Younger than that, or older? Henrike would know.",
+     "right": "112, she remembers. Fifty years we've argued about bread. Take her home to {next}, and tell Henrike thank you."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "any"
+     ],
+     "npc": "Baker Henrike",
+     "line": "Ottilie said thank you? After fifty years? Gerda brings everyone together. Have the first loaf."
+    }
+   ]
+  },
+  {
+   "key": "e_eu_derby_scarf",
+   "title": "Sixty-One Seasons",
+   "region": "europe",
+   "finale": "gift",
+   "gift": "minecraft:firework_rocket",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Grandad Pietro",
+     "line": "Derby day, and for sixty years I've worn the same scarf. This morning it's gone. I had it at the cafe at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Barista Chiara",
+     "line": "Pietro's scarf? A kid wore it out of here bragging. Try {next}, there's a kids' match on."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "school",
+      "any"
+     ],
+     "thing": "Lucky Scarf",
+     "item": "minecraft:string",
+     "line": "Tied to a goalpost, for luck. The kids won, so it clearly works. Hurry to {next}!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "landmark",
+      "civic",
+      "any"
+     ],
+     "npc": "Grandad Pietro",
+     "line": "My scarf, for season sixty-one! And the kids can borrow it for their final. Luck is for sharing."
+    }
+   ]
+  },
+  {
+   "key": "e_me_third_glass",
+   "title": "Before the Third Glass",
+   "region": "middle_east",
+   "finale": "postcard_tour",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Carpet seller Yusuf",
+     "line": "A traveller left his sketchbook between the second and third glass of tea, a Lisbon tram ticket inside. Nobody leaves before the third! He asked for {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "mosque",
+      "faith",
+      "landmark",
+      "any"
+     ],
+     "npc": "Caretaker Amina",
+     "line": "The man with the sketchbook? He drew our tiles for an hour, then asked where the best pastries are. I sent him to {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Pastry chef Karim",
+     "line": "He was here, bought baklava for the road. If that's his book, tell me where he's from.",
+     "options": [
+      "Lisbon",
+      "Oslo",
+      "Lima"
+     ],
+     "answer": 0,
+     "wrong": "That's not where his ticket was from, is it?",
+     "right": "Lisbon, he talked of nothing else. He's waiting for a bus at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Traveller Duarte",
+     "line": "My sketches, every tile and arch! Tell Yusuf I'll be back for that third glass, I promise."
+    }
+   ]
+  },
+  {
+   "key": "e_me_long_table",
+   "title": "The Long Table",
+   "region": "middle_east",
+   "finale": "picnic_bakeoff",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Auntie Nour",
+     "line": "The whole street breaks its fast together tonight, one long table. Chef Walid swears by sumac, never forget it. His spice seller is at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "shop",
+      "market",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Spice seller Rania",
+     "line": "Walid sent you? Then you know what he never cooks without.",
+     "options": [
+      "Saffron",
+      "Sumac",
+      "Vanilla"
+     ],
+     "answer": 1,
+     "wrong": "Not that one, he'd send it right back.",
+     "right": "Sumac! Here, the good stuff. Now run to Walid at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Chef Walid",
+     "line": "Everything is here with minutes to spare. Help me carry the trays to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "mosque",
+      "park",
+      "civic",
+      "any"
+     ],
+     "npc": "Auntie Nour",
+     "line": "Sunset, and two hundred people sit down at one table. Sit, sit, you're family tonight."
+    }
+   ],
+   "hunt": {
+    "line": "Sumac, good. Sunset is close and I'm still missing three things: {items}. Go!",
+    "items": [
+     [
+      "Bag of Dates",
+      "minecraft:brown_dye"
+     ],
+     [
+      "Rose Water",
+      "minecraft:pink_dye"
+     ],
+     [
+      "Fresh Mint",
+      "minecraft:green_dye"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "e_me_hammam",
+   "title": "The Boiler Room Key",
+   "region": "middle_east",
+   "finale": "gift",
+   "gift": "minecraft:sponge",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "bath",
+      "any"
+     ],
+     "npc": "Hammam keeper Selim",
+     "line": "This marble has been warm for three hundred years and I've lost the boiler room key on my morning walk. I always stop at {next} first."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "mosque",
+      "faith",
+      "any"
+     ],
+     "npc": "Muezzin Omer",
+     "line": "Selim came at dawn as always, fed the cats and walked on. He likes to say he ends every walk where the city washes its feet."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "water",
+      "bridge",
+      "any"
+     ],
+     "hint": "Where the city washes its feet",
+     "line": "A cat is sitting on something shiny: the key, warm from the sun. Selim is pacing at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Hammam keeper Selim",
+     "line": "My key! The fires will be lit by noon. Come back any time, the first scrub is on me."
+    }
+   ]
+  },
+  {
+   "key": "e_af_matatu",
+   "title": "The Silent Matatu",
+   "region": "africa",
+   "finale": "band_reunion",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "parking",
+      "any"
+     ],
+     "npc": "Matatu driver Otieno",
+     "line": "My matatu is famous for its music and the speaker died right before rush hour. My cousin repairs radios at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "shop",
+      "market",
+      "any"
+     ],
+     "npc": "Cousin Akinyi",
+     "line": "A blown fuse, easy. But the playlist is on a memory card my nephew borrowed. He's at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "school",
+      "park",
+      "any"
+     ],
+     "thing": "Memory Card",
+     "item": "minecraft:amethyst_shard",
+     "line": "In the grass under a forgotten football. Otieno has moved on to {next}, run!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "parking",
+      "any"
+     ],
+     "npc": "Matatu driver Otieno",
+     "line": "Speaker fixed, playlist back and the whole stage is dancing. Ride free today, my friend!"
+    }
+   ]
+  },
+  {
+   "key": "e_af_aso_ebi",
+   "title": "Gold Peacocks on Green",
+   "region": "africa",
+   "finale": "surprise_party",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "mosque",
+      "faith",
+      "any"
+     ],
+     "npc": "Funke",
+     "line": "Two hundred guests in matching aso-ebi tomorrow, gold peacocks on green, and the tailor is one bolt short. The fabric trader is at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Trader Mama Ngozi",
+     "line": "Which pattern, my dear? I have a hundred.",
+     "options": [
+      "Blue fish on white",
+      "Gold peacocks on green",
+      "Red stars on black"
+     ],
+     "answer": 1,
+     "wrong": "That's not for a wedding, surely.",
+     "right": "Gold peacocks on green, my very last bolt. Rush it to the tailor at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "shop",
+      "any"
+     ],
+     "npc": "Tailor Baba Kunle",
+     "line": "Needles flying! Last thing: the bride's gele is drying at {next}, fetch it for the photos."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "thing": "Starched Gele",
+     "item": "minecraft:string",
+     "line": "Perfectly starched and folded. The photographer is waiting at {next}!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "civic",
+      "landmark",
+      "any"
+     ],
+     "npc": "Funke",
+     "line": "Two hundred guests, one pattern and one very happy bride. Now you dance, no excuses."
+    }
+   ]
+  },
+  {
+   "key": "e_af_braai",
+   "title": "The Fire Won't Take",
+   "region": "africa",
+   "finale": "gift",
+   "gift": "minecraft:cooked_beef",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Uncle Sipho",
+     "line": "Braai for the whole street and my fire just won't take. The only charcoal worth buying is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "shop",
+      "market",
+      "any"
+     ],
+     "npc": "Shopkeeper Lindiwe",
+     "line": "Sold out, sorry! But the woodwork teacher keeps offcuts at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "school",
+      "any"
+     ],
+     "thing": "Kindling Bundle",
+     "item": "minecraft:stick",
+     "line": "A neat bundle with a note: 'For Sipho, who still owes me a chop.' Take it to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Uncle Sipho",
+     "line": "Flames! Smell that boerewors. The woodwork teacher is coming too, so he gets the first chop."
+    }
+   ]
+  },
+  {
+   "key": "e_sa_dabba",
+   "title": "Thirty Years and One Day",
+   "region": "south_asia",
+   "finale": "gift",
+   "gift": "minecraft:cookie",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Dabbawala Ganesh",
+     "line": "Thirty years and I've never delivered a tiffin to the wrong desk. Today, I did. The office at {next} got the wrong lunch."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "civic",
+      "school",
+      "any"
+     ],
+     "npc": "Clerk Priya",
+     "line": "This tiffin is fiery vindaloo and I eat mild! Mine has a red thread on the handle. The man who got it eats at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Mr. Fernandes",
+     "line": "I have a tiffin that isn't mine either, and another one here. Which is Priya's?",
+     "options": [
+      "The one with a blue sticker",
+      "The one with a red thread",
+      "The one with a brass bell"
+     ],
+     "answer": 1,
+     "wrong": "Are you sure? Priya described hers to you.",
+     "right": "The red thread! So the vindaloo is mine, lovely. Tell Ganesh at {next} his record is safe."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "station",
+      "any"
+     ],
+     "npc": "Dabbawala Ganesh",
+     "line": "Swapped back before the lunch whistle. Thirty years and one day, still perfect. Have a laddoo."
+    }
+   ]
+  },
+  {
+   "key": "e_sa_kite",
+   "title": "Dadi's Pink Kite",
+   "region": "south_asia",
+   "finale": "gift",
+   "gift": "minecraft:string",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "school",
+      "any"
+     ],
+     "npc": "Arjun",
+     "line": "The kite festival is tomorrow and my string is one big knot. Dadi buys hers from the kite maker at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Kite maker Salim",
+     "line": "String, yes. But a winner needs the right kite. Your Dadi ordered one in 1974 and never collected it. It's at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "temple",
+      "culture",
+      "any"
+     ],
+     "thing": "Paper Kite",
+     "item": "minecraft:paper",
+     "line": "A tissue-paper kite, still bright pink. Arjun is up on a roof near {next}, waiting!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "viewpoint",
+      "park",
+      "any"
+     ],
+     "npc": "Arjun",
+     "line": "Dadi's kite flies higher than all of them! Next year I'm making my own."
+    }
+   ]
+  },
+  {
+   "key": "e_sa_rangoli",
+   "title": "The Peacock Rangoli",
+   "region": "south_asia",
+   "finale": "founders_festival",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "temple",
+      "faith",
+      "any"
+     ],
+     "npc": "Auntie Meena",
+     "line": "The lane's rangoli contest starts at dusk and my colours are gone. Find me more where the lane smells of cardamom and frying sugar."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "hint": "Cardamom and frying sugar",
+     "line": "The sweet maker points next door: 'Kavya sells colours at {next}.'"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Colour seller Kavya",
+     "line": "A peacock in five colours. Show the judge at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "temple",
+      "civic",
+      "any"
+     ],
+     "npc": "Judge Mrs. Iyer",
+     "line": "First prize to the peacock! And Meena has promised to teach the whole lane next year. Have a jalebi."
+    }
+   ],
+   "hunt": {
+    "line": "Meena's peacock needs three more colours: {items}. Quickly now!",
+    "items": [
+     [
+      "Turmeric Yellow",
+      "minecraft:yellow_dye"
+     ],
+     [
+      "Peacock Blue",
+      "minecraft:lapis_lazuli"
+     ],
+     [
+      "Leaf Green",
+      "minecraft:green_dye"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "e_sea_sambal",
+   "title": "Uncle Lim's Sambal",
+   "region": "southeast_asia",
+   "finale": "gift",
+   "gift": "minecraft:baked_potato",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Uncle Lim",
+     "line": "Forty years at this stall and tomorrow I retire. My son needs my sambal recipe, but I hid it the way my father did. My neighbour at {next} knows. Nobody touches my wok!"
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "shop",
+      "market",
+      "any"
+     ],
+     "npc": "Neighbour Raj",
+     "line": "Lim sent you? Prove it. What's the one thing he lets nobody touch?",
+     "options": [
+      "His radio",
+      "His wok",
+      "His stool"
+     ],
+     "answer": 1,
+     "wrong": "Ha, he'd let you have that.",
+     "right": "His wok, of course. Auntie Siew holds the rest of the secret at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "temple",
+      "faith",
+      "any"
+     ],
+     "npc": "Auntie Siew",
+     "line": "All three! Lim's son is waiting at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Lim's son Darren",
+     "line": "Shrimp paste, more chilli than seems safe, and 'patience'. Dad's sambal at last. First plate is on me."
+    }
+   ],
+   "hunt": {
+    "line": "Lim hid his recipe in three pieces: {items}. Off you go!",
+    "items": [
+     [
+      "Chilli Note",
+      "minecraft:paper"
+     ],
+     [
+      "Shrimp Paste Note",
+      "minecraft:paper"
+     ],
+     [
+      "Patience Note",
+      "minecraft:paper"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "e_sea_krathong",
+   "title": "Where the Moon Sees Itself",
+   "region": "southeast_asia",
+   "finale": "message_bottle",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "temple",
+      "faith",
+      "any"
+     ],
+     "npc": "Monk Phra Anan",
+     "line": "Tonight we float krathong. Little Ploy folded hers all week but it has no candle. The candle maker is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Candle maker Jarunee",
+     "line": "A candle for Ploy, here. She needs a flower too. The orchid seller said she'd leave one near {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "thing": "Pressed Orchid",
+     "item": "minecraft:white_dye",
+     "line": "A white orchid tied with thread. Ploy waits at the water, 'where the moon sees itself', she said."
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "water",
+      "bridge",
+      "any"
+     ],
+     "hint": "Where the moon sees itself",
+     "line": "Ploy lights the candle and her krathong floats away. Her grandmother waits at {next} with sticky rice."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Grandma Somsri",
+     "line": "She made a wish and won't tell me what. I think it was for you, actually. Eat, eat."
+    }
+   ]
+  },
+  {
+   "key": "e_sea_videoke",
+   "title": "Moonlight Rice Fields",
+   "region": "southeast_asia",
+   "finale": "band_reunion",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Tita Marites",
+     "line": "Videoke finals tonight! Lolo Ben won in 1989 singing Moonlight Rice Fields and now he won't sing. He plays chess at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "civic",
+      "any"
+     ],
+     "npc": "Lolo Ben",
+     "line": "I only sang with Lola Cora and she's lost her voice. Her ginger salabat would fix it, the recipe is at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "church",
+      "faith",
+      "any"
+     ],
+     "thing": "Salabat Recipe",
+     "item": "minecraft:paper",
+     "line": "Ginger, honey, calamansi. The sari-sari store at {next} sells all three."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "shop",
+      "market",
+      "food_shop",
+      "any"
+     ],
+     "npc": "Store owner Nonoy",
+     "line": "For Cora's salabat? Then which song are they singing tonight? Ben only ever sings one.",
+     "options": [
+      "Moonlight Rice Fields",
+      "Jeepney Blues",
+      "Rainy Manila"
+     ],
+     "answer": 0,
+     "wrong": "No, that's what his rival sings.",
+     "right": "Moonlight Rice Fields! Ginger is on the house. Run it to {next}!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "restaurant",
+      "civic",
+      "any"
+     ],
+     "npc": "Lolo Ben",
+     "line": "Cora's voice is back and our duet scored a perfect hundred. The barangay hasn't cheered like that since 1989."
+    }
+   ]
+  },
+  {
+   "key": "e_ea_red_dragon",
+   "title": "One Tile Short",
+   "region": "east_asia",
+   "finale": "gift",
+   "gift": "minecraft:gold_nugget",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Grandpa Wang",
+     "line": "Our mahjong table has played every afternoon for twenty years and today we're short the red dragon. We moved the table from {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "restaurant",
+      "food_shop",
+      "any"
+     ],
+     "thing": "Red Dragon Tile",
+     "item": "minecraft:quartz",
+     "line": "Under a teahouse table, of course. Auntie Li won't believe it, she's at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "shop",
+      "market",
+      "any"
+     ],
+     "npc": "Auntie Li",
+     "line": "You found Wang's tile? Then you know where it was. Where?",
+     "options": [
+      "In a teapot",
+      "Under a teahouse table",
+      "In a bird cage"
+     ],
+     "answer": 1,
+     "wrong": "That's not where you found it, is it?",
+     "right": "Then it's real. Tell Wang I want a rematch, he's waiting at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Grandpa Wang",
+     "line": "Red dragon, and I win! Don't tell the others you helped."
+    }
+   ]
+  },
+  {
+   "key": "e_ea_kimjang",
+   "title": "Two Hundred Cabbages",
+   "region": "east_asia",
+   "finale": "gift",
+   "gift": "minecraft:beetroot_soup",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "church",
+      "temple",
+      "civic",
+      "any"
+     ],
+     "npc": "Halmeoni Park",
+     "line": "It's kimjang day, two hundred cabbages for the whole building, and the red pepper flakes never came. The mill is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "market",
+      "shop",
+      "any"
+     ],
+     "npc": "Miller Mr. Jang",
+     "line": "Halmeoni's order? Ground this morning, but my delivery bike got a flat at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "parking",
+      "station",
+      "any"
+     ],
+     "thing": "Pepper Flake Sack",
+     "item": "minecraft:red_dye",
+     "line": "Strapped to the bike, safe and very spicy. Halmeoni is waiting at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "civic",
+      "any"
+     ],
+     "npc": "Halmeoni Park",
+     "line": "Red hands, two hundred cabbages and one proud building. Take a jar home, it'll be perfect by spring."
+    }
+   ]
+  },
+  {
+   "key": "e_ea_lantern_riddles",
+   "title": "Riddles on the Lanterns",
+   "region": "east_asia",
+   "finale": "riddle_treasure",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "temple",
+      "park",
+      "any"
+     ],
+     "npc": "Teacher Zhou",
+     "line": "At the lantern festival each lantern hides a riddle. Nobody has solved mine all night: 'I have a mouth but never eat, a bed but never sleep.'"
+    },
+    {
+     "kind": "riddle",
+     "roles": [
+      "water",
+      "bridge",
+      "any"
+     ],
+     "hint": "A mouth that never eats",
+     "line": "A river! The next lantern hangs at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "landmark",
+      "culture",
+      "any"
+     ],
+     "npc": "Lantern keeper Mei",
+     "line": "The last lantern: what gets wetter the more it dries?",
+     "options": [
+      "A towel",
+      "A sponge cake",
+      "The rain"
+     ],
+     "answer": 0,
+     "wrong": "Think about what you'd reach for after a bath.",
+     "right": "A towel! You've solved them all. Teacher Zhou is buying tangyuan at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "market",
+      "any"
+     ],
+     "npc": "Teacher Zhou",
+     "line": "Every riddle solved! Sweet rice balls, it's tradition. Next year you write the riddles."
+    }
+   ]
+  },
+  {
+   "key": "e_oc_sausage_sizzle",
+   "title": "Onions Go Under",
+   "region": "oceania",
+   "finale": "picnic_bakeoff",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "school",
+      "any"
+     ],
+     "npc": "Bronwyn",
+     "line": "School sausage sizzle in an hour: two hundred snags and no bread. And remember, onions go under the sausage. The bakery at {next} promised loaves."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "shop",
+      "any"
+     ],
+     "npc": "Baker Dave",
+     "line": "Your bread went with my apprentice, who stops for a swim whenever it's hot. Try {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "water",
+      "park",
+      "any"
+     ],
+     "thing": "Bread Crate",
+     "item": "minecraft:wheat",
+     "line": "Under a towel, the apprentice is still out swimming. Run it to {next}!"
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "school",
+      "park",
+      "civic",
+      "any"
+     ],
+     "npc": "Year Six kid Mia",
+     "line": "Wait! Before you serve anyone: onions on top or underneath?",
+     "options": [
+      "On top",
+      "Underneath",
+      "No onions"
+     ],
+     "answer": 1,
+     "wrong": "Bronwyn would have something to say about that.",
+     "right": "Underneath, correct. You're cleared to serve. Bronwyn is at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "school",
+      "any"
+     ],
+     "npc": "Bronwyn",
+     "line": "Two hundred sold, the roof fund topped up and only one sausage dropped. Grab one, you've earned it."
+    }
+   ]
+  },
+  {
+   "key": "e_oc_hangi",
+   "title": "Stones for the Hangi",
+   "region": "oceania",
+   "finale": "gift",
+   "gift": "minecraft:baked_potato",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Aunty Hine",
+     "line": "We're putting down a hangi for my nephew's twenty-first, and the river stones went off with my brother to {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "parking",
+      "station",
+      "any"
+     ],
+     "npc": "Uncle Rewi",
+     "line": "Stones are in the ute! But the flax baskets for the food are with the weavers at {next}."
+    },
+    {
+     "kind": "search",
+     "roles": [
+      "culture",
+      "civic",
+      "church",
+      "any"
+     ],
+     "thing": "Flax Basket",
+     "item": "minecraft:string",
+     "line": "Woven tight and smelling of flax. Hine is at {next}, and the fire is ready!"
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "park",
+      "any"
+     ],
+     "npc": "Aunty Hine",
+     "line": "Stones hot, food down and three hours to wait. Sit with us, you're whanau today."
+    }
+   ]
+  },
+  {
+   "key": "e_oc_nippers",
+   "title": "Between the Flags",
+   "region": "oceania",
+   "finale": "gift",
+   "gift": "minecraft:cookie",
+   "steps": [
+    {
+     "kind": "talk",
+     "roles": [
+      "water",
+      "park",
+      "any"
+     ],
+     "npc": "Lifesaver Kev",
+     "line": "Nippers carnival this morning and the race flags are missing. Pam the club secretary lent them out over winter, she's at {next}."
+    },
+    {
+     "kind": "choice",
+     "roles": [
+      "civic",
+      "school",
+      "any"
+     ],
+     "npc": "Club secretary Pam",
+     "line": "Kev sent you? He'd only send someone who knows what we're running today. What is it?",
+     "options": [
+      "The nippers carnival",
+      "A fishing contest",
+      "A sandcastle show"
+     ],
+     "answer": 0,
+     "wrong": "Not today, love.",
+     "right": "The nippers, right. Let me remember who has what, and meet Kev's helper at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "food_shop",
+      "restaurant",
+      "any"
+     ],
+     "npc": "Kev's helper Tama",
+     "line": "All three flags and the whistle! Race starts now at {next}."
+    },
+    {
+     "kind": "talk",
+     "roles": [
+      "water",
+      "park",
+      "any"
+     ],
+     "npc": "Lifesaver Kev",
+     "line": "Red and yellow up and the nippers sprinting between them. The little ones beat the parents again."
+    }
+   ],
+   "hunt": {
+    "line": "Pam's list says the flags are scattered: {items}. Bring them back here!",
+    "items": [
+     [
+      "Red Flag",
+      "minecraft:red_dye"
+     ],
+     [
+      "Yellow Flag",
+      "minecraft:yellow_dye"
+     ],
+     [
+      "Starter Whistle",
+      "minecraft:iron_nugget"
+     ]
+    ]
+   }
+  }
+ ]
+}

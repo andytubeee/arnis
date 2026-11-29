@@ -2,6 +2,7 @@
 
 use super::lines::{run, Beat, Placed, Story as Def};
 use super::places::StoryPlace;
+use super::region::Region;
 use crate::datapack::json_text;
 use rand::Rng;
 use serde_json::{json, Value};
@@ -28,20 +29,26 @@ pub struct Story {
 
 impl Story {
     /// The world's stories and errands, or `None` when no story fits the map.
-    pub fn new(places: Vec<StoryPlace>, outbreak: bool, rng: &mut impl Rng) -> Option<Self> {
-        Self::with_book(super::lines::book(), places, outbreak, rng)
+    pub fn new(
+        places: Vec<StoryPlace>,
+        outbreak: bool,
+        region: Region,
+        rng: &mut impl Rng,
+    ) -> Option<Self> {
+        Self::with_book(super::lines::book(), places, outbreak, region, rng)
     }
 
     pub fn with_book(
         book: &'static [Def],
         places: Vec<StoryPlace>,
         outbreak: bool,
+        region: Region,
         rng: &mut impl Rng,
     ) -> Option<Self> {
         if places.len() < 3 {
             return None;
         }
-        let run = run(book, &places, rng);
+        let run = run(book, &places, region, rng);
         if run.is_empty() {
             return None;
         }
@@ -301,7 +308,14 @@ mod tests {
         let book: &'static [Def] = Box::leak(parse(SAMPLE).unwrap().into_boxed_slice());
         let mut places = city();
         places[0].place.name = "Rosa's \"Best\" Bakery".into();
-        Story::with_book(book, places, false, &mut ChaCha8Rng::seed_from_u64(3)).unwrap()
+        Story::with_book(
+            book,
+            places,
+            false,
+            Region::Europe,
+            &mut ChaCha8Rng::seed_from_u64(3),
+        )
+        .unwrap()
     }
 
     fn line_of<'a>(text: &'a str, key: &str) -> &'a str {

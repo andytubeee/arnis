@@ -3306,12 +3306,17 @@ pub fn generate_world_with_options(
             extras.crime = false;
         }
         // Story people and errand-givers are pedestrians; the story needs a few places.
+        let story_region = crate::datapack::stories::region::locate(
+            (llbbox.min().lat() + llbbox.max().lat()) / 2.0,
+            (llbbox.min().lng() + llbbox.max().lng()) / 2.0,
+        );
         let story = story_places
             .filter(|_| extras.stories && extras.pedestrians)
             .and_then(|places| {
                 crate::datapack::stories::pack::Story::new(
                     places,
                     extras.outbreak,
+                    story_region,
                     &mut rand::rng(),
                 )
             });
@@ -3320,7 +3325,10 @@ pub fn generate_world_with_options(
             extras.stories = false;
         }
         if let Some(story) = &story {
-            println!("  City Stories: {} stories", story.run.len());
+            println!(
+                "  City Stories: {} stories, {story_region:?} ones first",
+                story.run.len()
+            );
         }
         let (places, settlement) = extras_places.unwrap_or_default();
         let surface = crate::datapack::disasters::Surface::finish();

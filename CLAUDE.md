@@ -6,7 +6,7 @@ Arnis turns OpenStreetMap and elevation data into Minecraft Java, Bedrock, Luant
 
 ## This checkout is a fork
 
-- `origin` is upstream louis-e/arnis, and it refuses pushes. `fork` is andytubeee/arnis. Work on the `supply-crates` branch and push it to the fork's main with `git push fork supply-crates:main`. Local `main` is upstream's code, so don't work on it.
+- `origin` is upstream louis-e/arnis, and it refuses pushes. `fork` is andytubeee/arnis. Work on local `main`, which tracks `fork/main`, and push with `git push fork main`. Upstream's code is `origin/main`.
 - Fork releases are tagged `v<upstream latest>-andytubeee`, for example `v3.5.0-andytubeee`. Never invent a version upstream hasn't released.
 - Build releases only with `arnis-build` (`~/.local/bin`), never with Docker or GitHub Actions. `arnis-build --release` also moves the tag and replaces the release assets. It's fast only while compiled dependencies are cached in `target/`.
 

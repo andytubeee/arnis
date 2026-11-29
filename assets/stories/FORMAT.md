@@ -12,6 +12,7 @@ a different part of the city), and the game plays them back to back, forever.
   "title": "Lights Over the Park",  // shown when it starts and in the advancements tab
   "series": "b_ufo",                // optional: episodes of one series play in order,
   "episode": 1,                     //   with other stories in between, like a TV show
+  "region": "japan",                // optional: plays only where the map is, before the rest
   "finale": "gift",                 // "gift", or one of the 15 original finale keys
   "gift": "minecraft:cake",         // with "gift": a vanilla item everyone nearby gets
   "steps": [ ... 3 to 6 steps, the last is the finale ... ],
@@ -27,7 +28,9 @@ allay_courier, founders_festival, secret_garden, golems_heart, picnic_bakeoff, p
 
 Every step has `kind` and `roles`: the kinds of real place it may happen at, best first,
 always ending in `"any"`. Roles: park, food_shop, school, viewpoint, faith, bridge, water,
-station, civic, culture, landmark, any. `{next}` in a text becomes the next stop's real name.
+station, civic, culture, landmark, restaurant, shop (anything but food), market, parking,
+bath (sento, onsen, hammam), temple, shrine (Shinto), mosque, church, any. A restaurant or
+market is also a food_shop, and a temple, shrine, mosque or church is also a faith place. `{next}` in a text becomes the next stop's real name.
 
 - **talk**: someone waits at the place; talking to them shows `line`.
   `{"kind":"talk","roles":["park","any"],"npc":"Marty Vance","line":"..."}`
@@ -55,6 +58,13 @@ other places nearby, one thing each, and the story goes on once they regroup; th
 `line` is said at the reunion (and points to the finale with `{next}`).
 `"hunt": {"line": "... {items} ...", "items": [["Label","minecraft:id"], [...], [...]]}`
 `{items}` becomes "the Label at Place, ... and the Label at Place".
+
+## Regions
+
+`e.json` holds the stories of one culture each. The map's region is that of the nearest of a
+few hundred cities (`src/datapack/stories/region.rs`): north_america, latin_america, europe,
+middle_east (with North Africa, Turkey and Central Asia), africa (south of the Sahara),
+south_asia, southeast_asia, east_asia (China, Korea, Taiwan, Mongolia), japan, oceania.
 
 ## Rules
 

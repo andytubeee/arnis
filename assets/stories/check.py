@@ -1,6 +1,7 @@
 """Checks a City Stories data file against assets/stories/FORMAT.md. Usage: python3 check_stories.py FILE..."""
 import json, sys, re
-ROLES={"park","food_shop","school","viewpoint","faith","bridge","water","station","civic","culture","landmark","any"}
+ROLES={"park","food_shop","school","viewpoint","faith","bridge","water","station","civic","culture","landmark","restaurant","shop","market","parking","bath","temple","shrine","mosque","church","any"}
+REGIONS={"north_america","latin_america","europe","middle_east","africa","south_asia","southeast_asia","east_asia","japan","oceania"}
 FINALES={"gift","lost_dog","time_capsule","surprise_party","band_reunion","riddle_treasure","friendly_ghost","stargazer","cat_mayor","message_bottle","allay_courier","founders_festival","secret_garden","golems_heart","picnic_bakeoff","postcard_tour"}
 item=re.compile(r"^minecraft:[a-z0-9_]+$")
 bad=0; keys=set()
@@ -14,6 +15,7 @@ for f in sys.argv[1:]:
         if not re.match(r"^[a-z][a-z0-9_]*$",k): err(k,"key not snake_case")
         if not s.get("title"): err(k,"no title")
         if ("series" in s)!=("episode" in s): err(k,"series and episode go together")
+        if "region" in s and s["region"] not in REGIONS: err(k,f"region {s['region']}")
         if s.get("finale") not in FINALES: err(k,f"finale {s.get('finale')}")
         if s.get("finale")=="gift" and not item.match(s.get("gift","")): err(k,"gift needs an item id")
         st=s.get("steps",[])
